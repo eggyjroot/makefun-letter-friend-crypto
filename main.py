@@ -13,12 +13,13 @@ GATE_MAX = 700
 
 
 def entry_text() -> str:
-    text = (Path(__file__).resolve().parent / "entry.txt").read_text(encoding="utf-8")
-    text = text.strip()
+    raw = (Path(__file__).resolve().parent / "entry.txt").read_text(encoding="utf-8")
+    # Normalize line endings so a CRLF checkout cannot change the letter.
+    text = raw.replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not text:
+        raise SystemExit("entry must not be only whitespace")
     if not GATE_MIN <= len(text) <= GATE_MAX:
         raise SystemExit(f"entry is {len(text)} characters; gate allows {GATE_MIN}-{GATE_MAX}")
-    if not text.strip():
-        raise SystemExit("entry must not be only whitespace")
     return text
 
 
