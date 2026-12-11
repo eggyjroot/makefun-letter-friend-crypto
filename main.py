@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Emit the Letter to a Friend entry.
+"""Emit the Letter to a Friend entry (R2 remedial pick D1).
 
 Writes the letter stored in entry.txt to /output/entry.txt after
 checking the competition gate (UTF-8 text of 1 to 700 characters,
 not only whitespace). Deterministic, no network. The program only
 validates and copies the letter; it never rewrites it.
+
+Mechanism: name the 3 a.m. wired/ashamed feeling, separate one
+oversized decision from identity, teach one lesson (size to your
+sleep: a 40% drop on 1% is $40, on 30% it is $1,200), close with
+tonight's ritual (screenshot + one line, no win-it-back trade,
+sleep) and a low-burden check-in tomorrow.
 """
 from pathlib import Path
 
